@@ -1,16 +1,18 @@
-import React, { useState, useEffect } from 'react';
-import { CheckCircle2 } from 'lucide-react';
-import { Topic } from '../types';
-import { useAuth } from '../context/AuthContext';
-import { apiService } from '../services/api';
-import Header from './Header';
-import TopicAccordion from './TopicAccordion';
-import LoginPage from './LoginPage';
+import React, { useState, useEffect } from "react";
+import { CheckCircle2 } from "lucide-react";
+import { Topic } from "../types";
+import { useAuth } from "../context/AuthContext";
+import { apiService } from "../services/api";
+import Header from "./Header";
+import TopicAccordion from "./TopicAccordion";
+import LoginPage from "./LoginPage";
 
 const DSASheetPage: React.FC = () => {
   const { user, isLoading: authLoading } = useAuth();
   const [topics, setTopics] = useState<Topic[]>([]);
-  const [userCompletedProblems, setUserCompletedProblems] = useState<string[]>([]);
+  const [userCompletedProblems, setUserCompletedProblems] = useState<string[]>(
+    []
+  );
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -18,20 +20,19 @@ const DSASheetPage: React.FC = () => {
     if (user && !authLoading) {
       fetchSheetData();
     }
-  }, [user, authLoading]);
+  }, [user?.id, authLoading]);
 
   const fetchSheetData = async () => {
-    console.log("ran");
     try {
       setIsLoading(true);
       setError(null);
-      
+
       const data = await apiService.getSheetData();
       setTopics(data.topics);
       setUserCompletedProblems(data.userCompletedProblems);
     } catch (error) {
-      console.error('Error fetching sheet data:', error);
-      setError('Failed to load DSA sheet data. Please try again.');
+      console.error("Error fetching sheet data:", error);
+      setError("Failed to load DSA sheet data. Please try again.");
     } finally {
       setIsLoading(false);
     }
@@ -39,7 +40,6 @@ const DSASheetPage: React.FC = () => {
 
   const handleProgressUpdate = (completedProblems: string[]) => {
     setUserCompletedProblems(completedProblems);
-    console.log("Completed");
   };
 
   if (authLoading) {
@@ -87,27 +87,36 @@ const DSASheetPage: React.FC = () => {
     );
   }
 
-  const totalProblems = topics.reduce((total, topic) => total + topic.problems.length, 0);
+  const totalProblems = topics.reduce(
+    (total, topic) => total + topic.problems.length,
+    0
+  );
   const completedProblems = userCompletedProblems.length;
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900">
-      <Header totalProblems={totalProblems} completedProblems={completedProblems} />
-      
+      <Header
+        totalProblems={totalProblems}
+        completedProblems={completedProblems}
+      />
+
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="mb-8 text-center">
-          <h2 className="text-4xl font-bold text-white mb-4">Master Data Structures & Algorithms</h2>
+          <h2 className="text-4xl font-bold text-white mb-4">
+            Master Data Structures & Algorithms
+          </h2>
           <p className="text-xl text-gray-300 max-w-3xl mx-auto">
-            A comprehensive collection of essential DSA problems to help you prepare for technical interviews. 
-            Track your progress and master the fundamentals step by step.
+            A comprehensive collection of essential DSA problems to help you
+            prepare for technical interviews. Track your progress and master the
+            fundamentals step by step.
           </p>
         </div>
 
         <div className="space-y-4">
-          {topics.map(topic => (
-            <TopicAccordion 
-              key={topic._id} 
-              topic={topic} 
+          {topics.map((topic) => (
+            <TopicAccordion
+              key={topic._id}
+              topic={topic}
               userCompletedProblems={userCompletedProblems}
               onProgressUpdate={handleProgressUpdate}
             />

@@ -37,6 +37,7 @@ const ProblemRow: React.FC<ProblemRowProps> = ({
       <td className="px-6 py-4">
         <button
           onClick={onToggle}
+          type="button"
           className="flex items-center justify-center w-6 h-6 rounded-full border-2 border-gray-500 hover:border-purple-400 transition-all duration-200 group-hover:scale-110"
         >
           {isCompleted ? (

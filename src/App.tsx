@@ -1,6 +1,6 @@
-import React from 'react';
-import { AuthProvider } from './context/AuthContext';
-import DSASheetPage from './components/DSASheetPage';
+import React from "react";
+import { AuthProvider } from "./context/AuthContext";
+import DSASheetPage from "./components/DSASheetPage";
 
 const App: React.FC = () => {
   return (
